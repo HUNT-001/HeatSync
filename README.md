@@ -23,19 +23,22 @@ For a 5 t/h plant with a 30-minute fire-tube backup at 5% shortfall risk, standb
 A forecast-based advisor did not beat the simple store-aware rule by more than about 6%, so forecasting is used to schedule solar into the store rather than to decide the backup. Savings figures use synthetic demand and an assumed standby loss of 2.5% of rated input; they are simulated estimates until calibrated with plant data.
 
 ## Prototype
-Low-cost 12 V bench rig: one Raspberry Pi 4, three insulated 1 L tanks (duty boiler, backup boiler, heat store) with 12 V heaters, DS18B20 sensors, MOSFET switching, thermal cut-outs, one INA219 power sensor. Solar is emulated with a recorded profile. Estimated cost about ₹8,800 (about ₹4,800 if a Pi is reused). Everything stays low voltage and below 70 °C.
+Low-cost 12 V bench rig: one Raspberry Pi 4, three insulated 1 L tanks (duty boiler, backup boiler, heat store) with 12 V heaters, DS18B20 sensors, MOSFET switching, thermal cut-outs, one INA219 power sensor. Solar is emulated with a recorded profile. Estimated cost about ₹8,800 (about ₹4,800 if a Pi is reused). Everything stays low voltage and below 70 °C. Wiring: `hardware/wiring_diagram.png`.
 
 ![Rig](assets/bench_rig_12v.gif)
 
 ## Reproduce
 ```
-pip install numpy pandas
+pip install -r requirements.txt
 python model/standby_sim.py        # about 1 minute; fixed seeds, writes results/standby_results.csv
 python model/accumulator_sizing.py # steam store sizing
 ```
 The run reproduces the committed `results/standby_results.csv` exactly.
 
 ## Contents
+- `controller/`: rule-based rig controller (simulation mode, tests, safety layer)
+- `hardware/`: wiring diagram, bill of materials (`bom.csv`) and the script that draws the diagram
+- `docs/research-review.md`: literature and patent gap analysis
 - `model/standby_sim.py`: minute-step simulation of the standby policies, with the trip test
 - `model/accumulator_sizing.py`: flash-steam store sizing
 - `results/`: results table (`standby_results.csv`, 3 standby-loss cases), chart data and comparison figure

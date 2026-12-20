@@ -1,0 +1,12 @@
+item,qty,unit_inr,total_inr,note
+Raspberry Pi 4 (2 GB) + SD card,1,4000,4000,Reuse if owned (total about 4800 without it)
+Insulated steel flasks 1 L (tanks),3,300,900,Duty boiler A; backup boiler B; heat store C
+12 V heater cartridges 25 W,3,300,900,One per tank
+Logic-level MOSFET switch modules,4,120,480,Three heaters + one fan
+DS18B20 waterproof sensors,3,120,360,One per tank
+12 V 10 A SMPS,1,600,600,Heaters and Pi (via 5 V buck)
+Thermal cut-outs + fuses,3,67,200,One per heater; hard limit below 70 C
+INA219 power sensor + 12 V fan,2,150,300,Sensor 1 + fan 1; fan plays factory heat demand
+"Wiring, frame, insulation",1,700,700,Fabricated
+Contingency,1,380,380,
+TOTAL,,,8820,Estimates; confirm with quotes
