@@ -27,7 +27,18 @@ Low-cost 12 V bench rig: one Raspberry Pi 4, three insulated 1 L tanks (duty boi
 
 ![Rig](assets/bench_rig_12v.gif)
 
+## Reproduce
+```
+pip install numpy pandas
+python model/standby_sim.py        # about 1 minute; fixed seeds, writes results/standby_results.csv
+python model/accumulator_sizing.py # steam store sizing
+```
+The run reproduces the committed `results/standby_results.csv` exactly.
+
 ## Contents
+- `model/standby_sim.py`: minute-step simulation of the standby policies, with the trip test
+- `model/accumulator_sizing.py`: flash-steam store sizing
+- `results/`: results table (`standby_results.csv`, 3 standby-loss cases), chart data and comparison figure
 - `docs/HeatSync_Amrita.pptx`: the idea-submission deck
 - `assets/`: animations used in the deck
 
